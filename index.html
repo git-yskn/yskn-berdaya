@@ -151,12 +151,17 @@
             gap: 12px;
         }
 
+        /* PERBAIKAN LOGO FULL IMAGE VIEW */
         .logo-img {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            object-fit: cover;
+            height: 48px;
+            width: auto;
+            max-width: 120px;
+            border-radius: 10px;
+            object-fit: contain;
+            background: #FFFFFF;
+            padding: 3px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: block;
         }
 
         .logo-text strong {
@@ -513,7 +518,7 @@
             font-size: .82rem;
         }
 
-        /* ABOUT */
+        /* ABOUT / FILOSOFI */
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -524,10 +529,17 @@
         .about-image {
             border-radius: 24px;
             overflow: hidden;
-            min-height: 420px;
-            background:
-                url('https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80') center/cover;
             box-shadow: var(--shadow);
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            max-height: 480px;
+            object-fit: cover;
+            display: block;
         }
 
         .about-content span {
@@ -1169,7 +1181,9 @@
         <!-- ABOUT / FILOSOFI SECTION -->
         <section class="section" id="tentang">
             <div class="container about-grid">
-                <div class="about-image"></div>
+                <div class="about-image">
+                    <img src="https://i.pinimg.com/736x/ff/cd/b2/ffcdb235418cb8014b21ee5a77c6e045.jpg" alt="Filosofi Pamong YSKN">
+                </div>
 
                 <div class="about-content">
                     <span>FILOSOFI DASAR ORGANISASI</span>
@@ -1598,3 +1612,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
