@@ -51,6 +51,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 80px;
         }
 
         body {
@@ -139,7 +140,7 @@
         }
 
         .navbar {
-            height: 72px;
+            height: 76px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -151,16 +152,17 @@
             gap: 12px;
         }
 
-        /* PERBAIKAN LOGO FULL IMAGE VIEW */
+        /* LOGO FULL IMAGE VIEW */
         .logo-img {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
+            height: 50px;
+            width: auto;
+            max-width: 120px;
+            border-radius: 10px;
             object-fit: contain;
-            background-color: #FFFFFF;
-            padding: 3px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-            flex-shrink: 0;
+            background: #ffffff;
+            padding: 2px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: block;
         }
 
         .logo-text strong {
@@ -286,7 +288,7 @@
         .mobile-drawer-nav {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
         }
 
         .mobile-drawer-nav a {
@@ -517,7 +519,7 @@
             font-size: .82rem;
         }
 
-        /* ABOUT / FILOSOFI */
+        /* ABOUT / FILOSOFI FULL IMAGE */
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -525,13 +527,12 @@
             align-items: center;
         }
 
-        /* PERBAIKAN GAMBAR FILOSOFI PENUH TANPA TERPOTONG */
         .about-image-wrapper {
             border-radius: 24px;
             overflow: hidden;
+            box-shadow: var(--shadow);
             background: var(--card);
             border: 1px solid var(--border);
-            box-shadow: var(--shadow);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -895,7 +896,7 @@
 
         @media(max-width: 700px) {
             body {
-                padding-bottom: calc(65px + env(safe-area-inset-bottom, 0px));
+                padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
             }
 
             .section {
@@ -970,35 +971,41 @@
                 bottom: 0;
                 left: 0;
                 right: 0;
-                height: calc(65px + env(safe-area-inset-bottom, 0px));
+                height: calc(68px + env(safe-area-inset-bottom, 0px));
                 padding-bottom: env(safe-area-inset-bottom, 0px);
-                background: rgba(255, 255, 255, 0.96);
+                background: rgba(255, 255, 255, 0.98);
                 backdrop-filter: blur(15px);
                 border-top: 1px solid var(--border);
-                z-index: 1000;
+                z-index: 1500;
                 justify-content: space-around;
                 align-items: center;
-                box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+                box-shadow: 0 -5px 20px rgba(0,0,0,0.08);
                 transition: background-color 0.3s ease;
+                pointer-events: auto;
             }
 
             .dark .mobile-bottom-nav {
-                background: rgba(30, 41, 59, 0.96);
+                background: rgba(30, 41, 59, 0.98);
             }
 
             .mobile-bottom-nav .nav-item {
                 text-align: center;
-                font-size: .68rem;
+                font-size: .7rem;
                 color: var(--text-light);
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                gap: 3px;
+                justify-content: center;
+                gap: 4px;
                 font-weight: 500;
                 text-decoration: none;
                 flex: 1;
-                padding: 8px 0;
+                height: 100%;
+                background: transparent;
+                border: none;
+                cursor: pointer;
                 transition: color 0.2s ease, transform 0.1s ease;
+                -webkit-tap-highlight-color: transparent;
             }
 
             .mobile-bottom-nav .nav-item:active {
@@ -1007,6 +1014,11 @@
 
             .mobile-bottom-nav i {
                 font-size: 1.25rem;
+                pointer-events: none;
+            }
+
+            .mobile-bottom-nav span {
+                pointer-events: none;
             }
 
             .mobile-bottom-nav .nav-item.active {
@@ -1071,7 +1083,7 @@
                     <strong>YSKN App</strong>
                 </div>
             </div>
-            <button class="icon-btn" id="closeDrawerBtn" aria-label="Tutup Menu">
+            <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Tutup Menu">
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>
@@ -1082,6 +1094,7 @@
             <a href="#program"><i class="bi bi-layers"></i> Rumpun Sahabat Berdaya</a>
             <a href="#transparansi"><i class="bi bi-droplet-half"></i> Transparansi Bening Budi</a>
             <a href="#kemitraan"><i class="bi bi-people"></i> Kemitraan Strategis</a>
+            <a href="#kontak"><i class="bi bi-telephone"></i> Kontak Sekretariat</a>
         </nav>
     </div>
 
@@ -1463,10 +1476,10 @@
             <i class="bi bi-layers"></i>
             <span>Program</span>
         </a>
-        <a href="javascript:void(0)" id="mobileBottomMenuBtn" class="nav-item">
+        <button type="button" id="mobileBottomMenuBtn" class="nav-item" aria-label="Buka Menu">
             <i class="bi bi-list"></i>
             <span>Menu</span>
-        </a>
+        </button>
     </nav>
 
     <!-- TOAST NOTIFICATION -->
@@ -1490,7 +1503,6 @@
                 localStorage.setItem("yskn-theme", isDark ? "dark" : "light");
             };
 
-            // Load saved theme preference
             if (localStorage.getItem("yskn-theme") === "dark") {
                 document.body.classList.add("dark");
                 const icon = document.getElementById("theme-icon");
@@ -1507,6 +1519,9 @@
                 if (mobileDrawer && mobileOverlay) {
                     mobileDrawer.classList.add("active");
                     mobileOverlay.classList.add("active");
+                    if (mobileBottomMenuBtn) {
+                        mobileBottomMenuBtn.classList.add("active");
+                    }
                 }
             }
 
@@ -1514,14 +1529,27 @@
                 if (mobileDrawer && mobileOverlay) {
                     mobileDrawer.classList.remove("active");
                     mobileOverlay.classList.remove("active");
+                    if (mobileBottomMenuBtn) {
+                        mobileBottomMenuBtn.classList.remove("active");
+                    }
                 }
             }
 
-            if (mobileBottomMenuBtn) mobileBottomMenuBtn.addEventListener("click", openDrawer);
+            if (mobileBottomMenuBtn) {
+                mobileBottomMenuBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (mobileDrawer.classList.contains("active")) {
+                        closeDrawer();
+                    } else {
+                        openDrawer();
+                    }
+                });
+            }
+
             if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeDrawer);
             if (mobileOverlay) mobileOverlay.addEventListener("click", closeDrawer);
 
-            // Close drawer when any nav link inside drawer is clicked
             document.querySelectorAll(".mobile-drawer-nav a").forEach(link => {
                 link.addEventListener("click", closeDrawer);
             });
@@ -1570,7 +1598,9 @@
                 }
             };
 
-            /* 5. SMOOTH SCROLLING FOR INTERNAL LINKS */
+            /* 5. SMOOTH SCROLLING & ACTIVE STATE FOR ALL INTERNAL LINKS INCLUDING NAV BOTTOM */
+            const navBottomLinks = document.querySelectorAll(".mobile-bottom-nav a.nav-item");
+
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener("click", function(e) {
                     const href = this.getAttribute("href");
@@ -1579,28 +1609,42 @@
                     const target = document.querySelector(href);
                     if (target) {
                         e.preventDefault();
-                        target.scrollIntoView({ behavior: "smooth", block: "start" });
+                        closeDrawer();
+
+                        // Langsung tandai tombol Nav Bottom yang diklik sebagai aktif
+                        const targetId = href.replace("#", "");
+                        navBottomLinks.forEach(item => {
+                            item.classList.toggle("active", item.getAttribute("data-section") === targetId);
+                        });
+
+                        const headerOffset = 76;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
                     }
                 });
             });
 
             /* 6. ACTIVE NAV BOTTOM ITEM HIGHLIGHTING ON SCROLL */
             const sections = document.querySelectorAll("section[id]");
-            const navItems = document.querySelectorAll(".mobile-bottom-nav a.nav-item[data-section]");
 
             function highlightNavOnScroll() {
-                let currentSectionId = "";
+                let currentSectionId = "beranda";
                 const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
 
                 sections.forEach(section => {
-                    const sectionTop = section.offsetTop - 120;
+                    const sectionTop = section.offsetTop - 140;
                     const sectionHeight = section.offsetHeight;
                     if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                         currentSectionId = section.getAttribute("id");
                     }
                 });
 
-                navItems.forEach(item => {
+                navBottomLinks.forEach(item => {
                     item.classList.remove("active");
                     if (item.getAttribute("data-section") === currentSectionId) {
                         item.classList.add("active");
@@ -1608,8 +1652,8 @@
                 });
             }
 
-            window.addEventListener("scroll", highlightNavOnScroll);
-            highlightNavOnScroll(); // Initial check on page load
+            window.addEventListener("scroll", highlightNavOnScroll, { passive: true });
+            highlightNavOnScroll();
         });
     </script>
 </body>
