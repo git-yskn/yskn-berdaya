@@ -266,7 +266,7 @@
             background: var(--card);
             z-index: 2100;
             box-shadow: -10px 0 30px rgba(0,0,0,0.15);
-            padding: 24px 20px 30px;
+            padding: 24px 20px;
             transition: right .3s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             flex-direction: column;
@@ -785,8 +785,8 @@
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1fr;
-            gap: 40px;
+            grid-template-columns: 1.4fr 0.9fr 0.9fr 1.3fr;
+            gap: 35px;
         }
 
         .footer-grid h4 {
@@ -795,12 +795,23 @@
             color: var(--gold);
         }
 
-        .footer-grid a {
-            display: block;
-            color: rgba(255,255,255,.7);
+        .footer-grid a,
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: rgba(255,255,255,.75);
             font-size: .88rem;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             transition: color .2s;
+            line-height: 1.5;
+        }
+
+        .footer-grid a i,
+        .footer-contact-item i {
+            color: var(--gold);
+            margin-top: 3px;
+            flex-shrink: 0;
         }
 
         .footer-grid a:hover {
@@ -827,6 +838,7 @@
             border-radius: 10px;
             color: white;
             font-size: 1.1rem;
+            margin-bottom: 0;
             transition: background .3s;
         }
 
@@ -1000,10 +1012,6 @@
             <div class="nav-actions">
                 <button type="button" class="icon-btn" onclick="toggleTheme()" title="Ubah Mode Tampilan" aria-label="Ubah Mode Tampilan">
                     <i class="bi bi-moon-stars" id="theme-icon"></i>
-                </button>
-
-                <button type="button" class="icon-btn" id="mobileMenuOpenBtn" title="Buka Menu" aria-label="Buka Menu" style="display:none;">
-                    <i class="bi bi-list"></i>
                 </button>
 
                 <a href="#kemitraan" class="btn-primary">
@@ -1314,7 +1322,7 @@
                 <blockquote>
                     <em>“Kemanusiaan sejati tidak diukur dari seberapa banyak bantuan yang diberikan, melainkan seberapa tangguh masyarakat setelah kita berjalan bersama mereka.”</em>
                 </blockquote>
-                <p>— Yayasan Sahabat Kemanusiaan Nusantara</p>
+                <p>— Yayasan Sahabat Kemanusiaan Nusantara (YSKN)</p>
             </div>
         </section>
 
@@ -1381,9 +1389,13 @@
 
                 <div>
                     <h4>Kontak Sekretariat</h4>
-                    <a href="#"><i class="bi bi-geo-alt"></i> Jakarta, Indonesia</a>
-                    <a href="mailto:kemitraan@yskn.or.id"><i class="bi bi-envelope"></i> kemitraan@yskn.or.id</a>
-                    <a href="https://wa.me/628132220572" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> +62 813-2220-572</a>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Jl. Taman Wisma Asri II, Blok: DD-28 No. 1, Teluk Pucung, Bekasi Utara, Kota Bekasi (17121) Indonesia</span>
+                    </div>
+                    <a href="mailto:info@yskn.or.id"><i class="bi bi-envelope"></i> <span>info@yskn.or.id</span></a>
+                    <a href="https://www.yskn.or.id" target="_blank" rel="noopener"><i class="bi bi-globe"></i> <span>www.yskn.or.id</span></a>
+                    <a href="https://wa.me/628132220572" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> <span>+62 813-2220-572</span></a>
                 </div>
             </div>
 
@@ -1427,39 +1439,30 @@
             }
 
             /* 2. MOBILE DRAWER NAVIGATION TOGGLE */
-            const mobileMenuOpenBtn = document.getElementById("mobileMenuOpenBtn");
             const closeDrawerBtn = document.getElementById("closeDrawerBtn");
             const mobileDrawer = document.getElementById("mobileDrawer");
             const mobileOverlay = document.getElementById("mobileOverlay");
 
-            function syncMobileMenuButton() {
-                if (!mobileMenuOpenBtn) return;
-                mobileMenuOpenBtn.style.display = window.innerWidth <= 1000 ? "grid" : "none";
-            }
-
-            syncMobileMenuButton();
-            window.addEventListener("resize", syncMobileMenuButton, { passive: true });
-
-            function openDrawer() {
+            window.openMobileDrawer = function() {
                 if (mobileDrawer && mobileOverlay) {
                     mobileDrawer.classList.add("active");
                     mobileOverlay.classList.add("active");
                 }
-            }
+            };
 
-            function closeDrawer() {
+            window.closeMobileDrawer = function() {
                 if (mobileDrawer && mobileOverlay) {
                     mobileDrawer.classList.remove("active");
                     mobileOverlay.classList.remove("active");
                 }
-            }
+            };
 
-            if (mobileMenuOpenBtn) mobileMenuOpenBtn.addEventListener("click", openDrawer);
-            if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeDrawer);
-            if (mobileOverlay) mobileOverlay.addEventListener("click", closeDrawer);
+            if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", window.closeMobileDrawer);
+            if (mobileOverlay) mobileOverlay.addEventListener("click", window.closeMobileDrawer);
 
+            // Close drawer when any nav link inside drawer is clicked
             document.querySelectorAll(".mobile-drawer-nav a").forEach(link => {
-                link.addEventListener("click", closeDrawer);
+                link.addEventListener("click", window.closeMobileDrawer);
             });
 
             /* 3. ANIMATED COUNTER ON SCROLL */
@@ -1506,7 +1509,7 @@
                 }
             };
 
-            /* 5. SMOOTH SCROLLING FOR INTERNAL LINKS */
+            /* 5. SMOOTH SCROLLING FOR ALL INTERNAL LINKS */
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener("click", function(e) {
                     const href = this.getAttribute("href");
@@ -1515,7 +1518,7 @@
                     const target = document.querySelector(href);
                     if (target) {
                         e.preventDefault();
-                        closeDrawer();
+                        window.closeMobileDrawer();
 
                         const headerOffset = 76;
                         const elementPosition = target.getBoundingClientRect().top;
