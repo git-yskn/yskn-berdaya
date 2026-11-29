@@ -153,15 +153,14 @@
 
         /* PERBAIKAN LOGO FULL IMAGE VIEW */
         .logo-img {
+            width: 48px;
             height: 48px;
-            width: auto;
-            max-width: 120px;
-            border-radius: 10px;
+            border-radius: 12px;
             object-fit: contain;
-            background: #FFFFFF;
+            background-color: #FFFFFF;
             padding: 3px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            display: block;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            flex-shrink: 0;
         }
 
         .logo-text strong {
@@ -526,20 +525,23 @@
             align-items: center;
         }
 
-        .about-image {
+        /* PERBAIKAN GAMBAR FILOSOFI PENUH TANPA TERPOTONG */
+        .about-image-wrapper {
             border-radius: 24px;
             overflow: hidden;
-            box-shadow: var(--shadow);
             background: var(--card);
             border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .about-image img {
+        .about-image-wrapper img {
             width: 100%;
             height: auto;
-            max-height: 480px;
-            object-fit: cover;
             display: block;
+            object-fit: contain;
         }
 
         .about-content span {
@@ -1181,8 +1183,8 @@
         <!-- ABOUT / FILOSOFI SECTION -->
         <section class="section" id="tentang">
             <div class="container about-grid">
-                <div class="about-image">
-                    <img src="https://i.pinimg.com/736x/ff/cd/b2/ffcdb235418cb8014b21ee5a77c6e045.jpg" alt="Filosofi Pamong YSKN">
+                <div class="about-image-wrapper">
+                    <img src="https://i.pinimg.com/736x/ff/cd/b2/ffcdb235418cb8014b21ee5a77c6e045.jpg" alt="Filosofi Dasar Organisasi YSKN">
                 </div>
 
                 <div class="about-content">
@@ -1612,4 +1614,3 @@
     </script>
 </body>
 </html>
-```[cite: 1]
